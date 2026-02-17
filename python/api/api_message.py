@@ -33,6 +33,7 @@ class ApiMessage(ApiHandler):
         message = input.get("message", "")
         attachments = input.get("attachments", [])
         lifetime_hours = input.get("lifetime_hours", 24)  # Default 24 hours
+        profile = input.get("profile", "")
 
         if not message:
             return Response('{"error": "Message is required"}', status=400, mimetype="application/json")
@@ -73,6 +74,8 @@ class ApiMessage(ApiHandler):
                 return Response('{"error": "Context not found"}', status=404, mimetype="application/json")
         else:
             config = initialize_agent()
+            if profile:
+                config.profile = profile
             context = AgentContext(config=config, type=AgentContextType.USER)
             AgentContext.use(context.id)
             context_id = context.id
